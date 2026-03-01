@@ -1,78 +1,143 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
+"use client";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import { useEffect, useState } from "react";
+import Link from "next/link";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export default function Home() {
+  const [products, setProducts] = useState([]);
+  const [bannerProduct, setBannerProduct] = useState(null);
+
+  useEffect(() => {
+    fetch("https://fakestoreapi.com/products")
+      .then((res) => res.json())
+      .then((data) => {
+        setProducts(data);
+
+        const samsungMonitor = data.find((item) =>
+          item.title.includes("Samsung 49-Inch")
+        );
+
+        setBannerProduct(samsungMonitor);
+      });
+  }, []);
+
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black`}
-    >
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the index.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div>
+      {/* ================= SAMSUNG BANNER ================= */}
+      {bannerProduct && (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            background: "linear-gradient(to right, #06604f, #06604f)",
+            color: "white",
+            padding: "70px 50px",
+            flexWrap: "wrap",
+          }}
+        >
+          <div style={{ maxWidth: "450px" }}>
+            <h1 style={{ fontSize: "30px" }}>
+               Samsung Curved Gaming Monitor
+            </h1>
+
+            <h2 style={{ margin: "20px 0" }}>
+              {bannerProduct.title}
+            </h2>
+
+            <p style={{ opacity: 0.9 }}>
+              {bannerProduct.description.slice(0, 140)}...
+            </p>
+
+            <h2 style={{ color: "#00e5ff", marginTop: "15px" }}>
+              ₹{Math.round(bannerProduct.price * 80)}
+            </h2>
+
+            <p>
+              ⭐ {bannerProduct.rating?.rate} (
+              {bannerProduct.rating?.count} Reviews)
+            </p>
+
+            <Link href="/products">
+              <button
+                style={{
+                  marginTop: "25px",
+                  padding: "14px 30px",
+                  background: "#dff9f1",
+                  color: "black",
+                  fontWeight: "bold",
+                  borderRadius: "5px",
+                  border: "none",
+                  cursor: "pointer",
+                }}
+              >
+                Buy Now
+              </button>
+            </Link>
+          </div>
+
+          <img
+            src={bannerProduct.image}
+            alt={bannerProduct.title}
+            style={{
+              height: "320px",
+              objectFit: "contain",
+              marginTop: "20px",
+            }}
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs/pages/getting-started?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      )}
+
+      {/* ================= JEWELLERY SECTION ================= */}
+      <div style={{ padding: "50px" }}>
+        <h2 style={{ marginBottom: "25px" }}>Jewellery</h2>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: "20px",
+          }}
+        >
+          {products
+            .filter((p) => p.category === "jewelery")
+            .map((product) => (
+              <div key={product.id} className="productCard">
+                <img src={product.image} alt={product.title} />
+                <h4>{product.title}</h4>
+                <p style={{ fontWeight: "bold", color: "#044e41" }}>
+                  ₹{Math.round(product.price * 80)}
+                </p>
+              </div>
+            ))}
         </div>
-      </main>
+      </div>
+
+      {/* ================= WOMEN'S COLLECTION ================= */}
+      <div style={{ padding: "50px" }}>
+        <h2 style={{ marginBottom: "25px" }}>Women's Collection</h2>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: "20px",
+          }}
+        >
+          {products
+            .filter((p) => p.category === "women's clothing")
+            .map((product) => (
+              <div key={product.id} className="productCard">
+                <img src={product.image} alt={product.title} />
+                <h4>{product.title}</h4>
+                <p style={{ fontWeight: "bold", color: "#e91e63" }}>
+                  ₹{Math.round(product.price * 80)}
+                </p>
+              </div>
+            ))}
+        </div>
+      </div>
     </div>
   );
 }
