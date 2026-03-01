@@ -10,7 +10,7 @@ export default function Contact() {
           gap: "30px",
         }}
       >
-        {/* CONTACT FORM */}
+        
         <div className="card">
           <h3>Send Us a Message</h3>
 
@@ -50,7 +50,7 @@ export default function Contact() {
           </form>
         </div>
 
-        {/* CONTACT DETAILS */}
+         
         <div className="card">
           <h3>Customer Support</h3>
 
