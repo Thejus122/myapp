@@ -90,7 +90,7 @@ export default function Home() {
       )}
 
       {/* ================= JEWELLERY SECTION ================= */}
-      <div style={{ padding: "50px" }}>
+      <div className="section">
         <h2 style={{ marginBottom: "25px" }}>Jewellery</h2>
 
         <div

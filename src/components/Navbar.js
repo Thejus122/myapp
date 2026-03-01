@@ -21,70 +21,31 @@ export default function Navbar() {
     padding: "6px 10px",
     borderRadius: "4px",
     transition: "0.3s",
-    backgroundColor: hovered === name ? "rgba(255,255,255,0.2)" : "transparent"
+    backgroundColor:
+      hovered === name ? "rgba(255,255,255,0.2)" : "transparent",
   });
 
   return (
-    <nav
-      style={{
-        backgroundColor: "#0b6864",
-        padding: "10px 40px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        boxShadow: "0 2px 8px rgba(0,0,0,0.2)"
-      }}
-    >
+    <nav className="navbar">
       {/* Logo */}
-      <h2 style={{ color: "white", margin: 0 }}>
-        🛒 MyStore
-      </h2>
+      <h2 className="logo">🛒 MyStore</h2>
 
       {/* Search Bar */}
-      <form
-        onSubmit={handleSearch}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          backgroundColor: "white",
-          borderRadius: "60px",
-          overflow: "hidden",
-          width: "500px",
-          boxShadow: "0 2px 6px rgba(0,0,0,0.2)"
-        }}
-      >
+      <form onSubmit={handleSearch} className="searchForm">
         <input
           type="text"
-          placeholder="Search for products, brands and more"
+          placeholder="Search for products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          style={{
-            flex: 1,
-            padding: "12px",
-            border: "none",
-            outline: "none",
-            fontSize: "14px"
-          }}
+          className="searchInput"
         />
-        <button
-          type="submit"
-          style={{
-            backgroundColor: "#f8f7f4",
-            border: "none",
-            padding: "10px 12px",
-            cursor: "pointer",
-            fontWeight: "bold",
-            transition: "0.3s"
-          }}
-          onMouseOver={(e) => e.target.style.backgroundColor = "#ffd000"}
-          onMouseOut={(e) => e.target.style.backgroundColor = "#ffe500"}
-        >
+        <button type="submit" className="searchBtn">
           🔍
         </button>
       </form>
 
-      
-      <div style={{ display: "flex", gap: "20px" }}>
+      {/* Menu Links */}
+      <div className="navLinks">
         {["Home", "Products", "Cart", "About", "Contact"].map((item) => (
           <Link
             key={item}
